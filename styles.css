@@ -39,7 +39,7 @@ figure img { width: 100%; display: block; height: auto; }
 figcaption { font-size: 11px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; padding-top: 11px; text-align: right; }
 figcaption b { color: var(--rust); padding-inline: .3em; }
 .approach, .application { background: var(--paper); border-block: 1px solid var(--line); }
-.approach, .split, footer { padding-block: clamp(55px, 6vw, 100px); }
+.approach, .split, footer { padding-block: clamp(36px, 4.2vw, 66px); }
 .section-intro { align-items: end; justify-content: space-between; gap: 7%; }
 h2 { font-size: clamp(38px, 4.4vw, 66px); font-weight: 600; }
 .section-intro > p { max-width: 43ch; color: var(--muted); }
@@ -120,8 +120,8 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .office-section { padding-block: 60px; }
 .office-section h2 { margin-bottom: 32px; }
 .office-section :is(.contacts p, address, .contacts a, .areas) { color: var(--muted); }
-.site-footer { padding-block: 24px; }
-.site-footer .bottom { border: 0; padding: 0; }
+.site-footer { padding-block: 16px max(16px, env(safe-area-inset-bottom)); }
+.site-footer .bottom { border: 0; padding: 0; padding-inline-end: max(0px, calc(156px + env(safe-area-inset-right) - 5.5vw)); }
 @media (max-width: 700px) {
   .invitation { flex-direction: column; align-items: flex-start; }
 }
@@ -144,7 +144,6 @@ header { position: sticky; top: 0; z-index: 10; background: white; }
 #contact-options { position: fixed; inset: auto var(--edge) calc(var(--base) + 58px) auto; margin: 0; padding: 6px; width: 200px; max-width: 90vw; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); box-shadow: 0 6px 24px #161b2126; }
 #contact-options a { display: block; padding: 12px; font-size: 16px; text-decoration: none; }
 #contact-options a:hover, #contact-options a:focus-visible { background: var(--paper); text-decoration: underline; }
-.site-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
 @media (max-width: 700px) {
   html { scroll-padding-top: 130px; }
   .founder-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -155,7 +154,7 @@ header { position: sticky; top: 0; z-index: 10; background: white; }
 .hero-proof a { color: var(--ink); }
 .sample-plan { display: grid; grid-template-columns: 1fr 1.2fr; gap: 7%; margin-top: 48px; padding: clamp(22px, 3vw, 42px); background: white; border: 1px solid var(--line); }
 .sample-plan h3 { font-size: clamp(24px, 2.6vw, 38px); }
-.sample-plan p, .questions p, .privacy-note p { margin-top: 12px; color: var(--muted); }
+.sample-plan p, .questions p { margin-top: 12px; color: var(--muted); }
 .sample-plan dl { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 12px 20px; margin: 0; }
 .sample-plan dt { color: var(--rust); font-weight: 600; }
 .sample-plan dd { margin: 0; }
@@ -164,9 +163,75 @@ header { position: sticky; top: 0; z-index: 10; background: white; }
 .questions details p { margin: 0 0 8px; }
 .extra-fields label { margin: 10px 0; }
 #goal-hint { margin: -8px 0 0; }
-.privacy-note { max-width: 65ch; margin-top: 36px; }
+.privacy-note { margin-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+.privacy-note summary { padding-block: 12px; min-height: 44px; color: var(--ink); font-weight: 600; cursor: pointer; }
+.privacy-note summary::marker { color: var(--rust); }
+.privacy-note summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.privacy-note p { max-width: 60ch; padding-bottom: 4px; }
 @media (max-width: 700px) {
   .sample-plan { grid-template-columns: 1fr; gap: 20px; }
   .nav-apply { gap: 6px; font-size: 14px; }
   .nav .logo { width: clamp(108px, 32vw, 148px); }
 }
+
+.hero-copy .brand-name { margin: 0 0 16px; color: var(--rust); font-size: 14px; font-weight: 700; letter-spacing: .13em; }
+.content-band { padding-block: clamp(36px, 4.2vw, 66px); }
+.capabilities, .phases, .industry-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 4%; padding: 0; margin: 36px 0 0; list-style: none; }
+.capabilities article, .phases li, .industry-list li { border-top: 1px solid var(--line); padding-top: 16px; }
+.capabilities p, .phases p { margin-top: 10px; color: var(--muted); }
+.phases span, .questions small { display: block; font-size: 14px; color: var(--rust); }
+.phases span { margin-bottom: 9px; font-weight: 650; }
+.questions small { margin: 3px 0 0 18px; font-weight: 400; }
+.industry-list { gap: 14px 4%; }
+@media (max-width: 900px) {
+  .capabilities, .industry-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .capabilities, .phases { grid-template-columns: 1fr; gap: 22px; }
+  .hero-copy .brand-name { margin-bottom: 12px; }
+}
+
+#who h2 + p { margin-top: 20px; }
+.client-story p { margin: 12px 0; }
+.client-story details { border-bottom: 1px solid var(--line); }
+.client-story summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+.phases li li { border: 0; padding: 0; }
+.phases ul, #portfolio ul { padding-left: 1.2em; color: var(--muted); }
+.phases li li + li, #portfolio li + li { margin-top: 6px; }
+
+
+#portfolio { align-items: start; column-gap: clamp(28px, 6vw, 84px); }
+.portfolio-intro img { display: block; width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; margin-top: 20px; }
+#portfolio .questions details { padding-bottom: 0; }
+#portfolio summary { padding-block: 13px; }
+.industry-list li { display: flex; align-items: center; gap: 12px; }
+.industry-list svg { flex: none; color: var(--rust); }
+@media (max-width: 700px) {
+  .portfolio-intro img { aspect-ratio: 2.15; }
+  #portfolio { row-gap: 12px; }
+}
+@media (max-width: 480px) {
+  .industry-list { grid-template-columns: 1fr; gap: 0; }
+  .industry-list li { padding-block: 10px; }
+}
+
+#portfolio summary {
+  display: grid;
+  grid-template-columns: clamp(64px, 7vw, 96px) minmax(0, 1fr) 10px;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  list-style: none;
+}
+#portfolio summary::-webkit-details-marker { display: none; }
+#portfolio summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--rust);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#portfolio details[open] > summary::after { transform: rotate(225deg); }
+.portfolio-mark { display: grid; place-items: center; height: clamp(56px, 5vw, 72px); }
+.portfolio-mark img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#portfolio summary small { margin-left: 0; }

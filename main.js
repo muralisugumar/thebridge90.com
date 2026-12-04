@@ -44,7 +44,7 @@ if (application) {
       Role: 'Role',
       Mobile: 'Mobile number',
       Email: 'Business email',
-      Goal: 'My goal for the next 90 days'
+      Goal: 'What I would like to discuss'
     };
     const answers = [];
     for (const [key, value] of fields) {
@@ -59,7 +59,7 @@ if (application) {
     }
     if (campaignReference) answers.push('Reference: ' + campaignReference);
     recordAction('bridge_whatsapp_handoff', 'form');
-    const message = 'Hello Biju, I would like to apply for The Bridge 90.' + '\n\n' + answers.join('\n');
+    const message = 'Hello Biju, I have an enquiry for The Bridge 90.' + '\n\n' + answers.join('\n');
     window.location.assign(application.action + '?text=' + encodeURIComponent(message));
   });
   application.querySelector('button[type="submit"]').disabled = false;
